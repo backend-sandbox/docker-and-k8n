@@ -1,0 +1,32 @@
+Dockerize BOTH apps - the Python and the Node app.
+
+1) Create appropriate images for both apps (two separate images!).
+HINT: Have a brief look at the app code to configure your images correctly!
+- docker build .
+
+2) Launch a container for each created image, making sure, 
+that the app inside the container works correctly and is usable.
+- docker run -p 11:5152 sha256:f9eeaab3e36cf37497bc70dd54c6ad20ffa8e99bc5cb3c26bd97753fbcdd6070
+
+3) Re-create both containers and assign names to both containers.
+Use these names to stop and restart both containers.
+
+4) Clean up (remove) all stopped (and running) containers, 
+clean up all created images.
+- docker rm node-app
+
+5) Re-build the images - this time with names and tags assigned to them.
+- docker build . -t node-app:1
+
+6) Run new containers based on the re-built images, ensuring that the containers
+are removed automatically when stopped.
+- docker run -p 21:5152 --name node-app -d --rm sha256:f9eeaab3e36cf37497bc70dd54c6ad20ffa8e99bc5cb3c26bd97753fbcdd6070
+
+- docker run -p 8282:8282 -i sha256:5836efcda425c7128e8c4bb56aae7d9c341c9f90b08b7655e9c6911
+(1) Metric (m, kg) or (2) Non-Metric (ft, pounds)?
+Please choose: 1
+Please enter your height in meters
+Your height: 1.73
+Please enter your weight in kilograms
+Your weight: 76
+Your body-mass-index: 25.393431120318084
